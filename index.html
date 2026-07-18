@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f34">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Volta Certa">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Volta Certa</title>
+  <link rel="manifest" href="manifest.webmanifest?v=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+  <link rel="stylesheet" href="style.css?v=20260718-20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Volta Certa"><span class="brand-mark">V</span><span>Volta Certa</span></a>
+    <div class="top-actions"><span class="app-version" aria-label="Versão 0.20">v0.20</span><button id="settings-button" class="settings-button" type="button" aria-label="Configurações">⚙</button><button id="account-button" class="account-button" type="button" aria-label="Abrir conta"><span>●</span><b>Entrar</b></button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Sua rota.</h1>
+      <p>Com ou sem retorno.</p>
+    </section>
+
+    <section class="workspace">
+      <article class="card planner">
+        <label for="origin">SAÍDA E RETORNO</label>
+        <div class="field origin-field"><span>●</span><input id="origin" placeholder="De onde você sai?"></div>
+        <div id="saved-addresses" class="saved-addresses" hidden>
+          <button type="button" data-place="casa"><span>⌂</span>Casa</button>
+          <button type="button" data-place="trabalho"><span>▣</span>Trabalho</button>
+        </div>
+        <div id="return-choice" class="return-choice" role="group" aria-label="Retorno ao endereço de saída">
+          <button class="active" type="button" data-return="true" aria-pressed="true"><span>↩</span>Com retorno</button>
+          <button type="button" data-return="false" aria-pressed="false"><span>→</span>Sem retorno</button>
+        </div>
+
+        <div class="list-title"><span>ENTREGAS</span><span id="counter">2/10</span></div>
+        <div id="stops" class="stops"></div>
+        <form id="add-form" class="add-form">
+          <span>＋</span><input id="new-stop" placeholder="Novo endereço" aria-label="Novo endereço"><button>Adicionar</button>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="desktop-calculate" class="calculate"><span>Calcular rota</span><b>→</b></button>
+      </article>
+
+      <aside id="result" class="card result" aria-live="polite" hidden></aside>
+    </section>
+  </main>
+
+  <div class="mobile-action">
+    <div><small id="bottom-stops">2 PARADAS</small><strong id="bottom-summary">Nova rota</strong></div>
+    <button id="mobile-calculate">Calcular <span>→</span></button>
+  </div>
+  <dialog id="account-dialog" class="account-dialog">
+    <div class="dialog-head"><div><small>MINHA CONTA</small><h2 id="account-title">Entrar</h2></div><button id="close-account" type="button" aria-label="Fechar">×</button></div>
+
+    <div id="auth-view">
+      <form id="auth-form" class="auth-form">
+        <label>E-mail<input id="auth-email" type="email" autocomplete="email" placeholder="seu@email.com" required></label>
+        <label>Senha<input id="auth-password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" minlength="6" required></label>
+        <p id="auth-message" class="auth-message" role="status" hidden></p>
+        <button id="auth-submit" class="primary-account" type="submit">Entrar</button>
+      </form>
+      <button id="toggle-auth" class="text-button" type="button">Criar uma conta</button>
+    </div>
+
+    <div id="profile-view" hidden>
+      <p id="account-email" class="account-email"></p>
+      <form id="places-form" class="places-form">
+        <label><span>⌂</span><div>Casa<input id="home-address" placeholder="Seu endereço de casa" autocomplete="street-address"></div></label>
+        <label><span>▣</span><div>Trabalho<input id="work-address" placeholder="Seu endereço de trabalho" autocomplete="street-address"></div></label>
+        <p id="places-message" class="auth-message" role="status" hidden></p>
+        <button class="primary-account" type="submit">Salvar endereços</button>
+      </form>
+      <button id="sign-out" class="text-button danger-button" type="button">Sair da conta</button>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" class="account-dialog settings-dialog">
+    <div class="dialog-head"><div><small>CONFIGURAÇÕES</small><h2>Navegação</h2></div><button id="close-settings" type="button" aria-label="Fechar">×</button></div>
+    <p class="settings-copy">Escolha como abrir as entregas.</p>
+    <div id="navigation-choice" class="navigation-choice" role="radiogroup" aria-label="Aplicativo de navegação padrão">
+      <button type="button" data-navigation="maps" role="radio"><span>G</span><div><b>Google Maps</b><small>Rota completa</small></div><i>✓</i></button>
+      <button type="button" data-navigation="waze" role="radio"><span>W</span><div><b>Waze</b><small>Um botão por entrega</small></div><i>✓</i></button>
+    </div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js?v=20260718-20"></script>
+</body>
+</html>
