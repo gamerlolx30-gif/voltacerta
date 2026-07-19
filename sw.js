@@ -1,9 +1,9 @@
-const CACHE_NAME = "volta-certa-v20";
+const CACHE_NAME = "volta-certa-v21";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./style.css?v=20260718-20",
-  "./script.js?v=20260718-20",
+  "./style.css?v=20260719-21",
+  "./script.js?v=20260719-21",
   "./manifest.webmanifest?v=1",
   "./favicon-32.png?v=1",
   "./apple-touch-icon.png?v=1",

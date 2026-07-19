@@ -123,6 +123,23 @@ function closeSuggestions(input) {
   input.setAttribute("aria-expanded", "false");
 }
 
+function attachSuggestionsWithoutScroll(input, list) {
+  const container = input.closest(".field, .stop, .add-form, .places-form label");
+  if (!container) return;
+  const scrollTop = window.scrollY;
+  container.appendChild(list);
+  input.setAttribute("aria-expanded", "true");
+  const restorePosition = () => {
+    if (document.activeElement === input && Math.abs(window.scrollY - scrollTop) > 1) {
+      window.scrollTo(window.scrollX, scrollTop);
+    }
+  };
+  requestAnimationFrame(() => {
+    restorePosition();
+    requestAnimationFrame(restorePosition);
+  });
+}
+
 function normalizeSearchTerm(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-BR");
 }
@@ -217,8 +234,7 @@ async function showSuggestions(input, kind) {
       });
       list.appendChild(button);
     });
-    input.closest(".field, .stop, .add-form, .places-form label")?.appendChild(list);
-    input.setAttribute("aria-expanded", "true");
+    attachSuggestionsWithoutScroll(input, list);
   } catch (error) {
     if (error.name !== "AbortError") closeSuggestions(input);
   }

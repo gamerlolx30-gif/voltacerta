@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f34">
+  <meta name="description" content="Organize suas entregas na melhor sequência, com saída e retorno ao mesmo ponto.">
+  <title>Volta Certa — Rotas de entrega</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Volta Certa — início"><span class="brand-mark">V</span><span>Volta Certa</span></a>
+    <div class="status"><i></i> Online</div>
+    <button class="avatar" aria-label="Abrir perfil">LC</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">ROTA DE HOJE</p>
+      <h1>Para onde<br><em>vamos?</em></h1>
+      <p>Monte sua rota, economize combustível e volte para casa mais cedo.</p>
+    </section>
+
+    <section class="workspace">
+      <article class="card planner">
+        <div class="heading"><b>1</b><div><h2>Seu ponto de partida</h2><p>Você vai sair e voltar para este local.</p></div></div>
+        <label for="origin">PONTO DE SAÍDA E RETORNO</label>
+        <div class="field origin-field"><span>●</span><input id="origin" value="Mercado Municipal de São Paulo, SP" placeholder="Digite o endereço de saída" autocomplete="street-address"><small>↩ RETORNO</small></div>
+
+        <div class="list-title"><span>ENDEREÇOS DE ENTREGA</span><span id="counter">3/10</span></div>
+        <div id="stops" class="stops"></div>
+        <form id="add-form" class="add-form">
+          <span>＋</span><input id="new-stop" placeholder="Adicionar outro endereço" aria-label="Novo endereço de entrega"><button>Adicionar</button>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="desktop-calculate" class="calculate"><span>Calcular melhor rota</span><b>→</b></button>
+        <p class="privacy">Seus endereços são usados somente para calcular esta rota.</p>
+      </article>
+
+      <aside id="result" class="card result" aria-live="polite">
+        <div class="empty">
+          <div class="route-line"><span>S</span><i></i><span>1</span><i></i><span>2</span><i></i><span>↩</span></div>
+          <p class="eyebrow">PRÓXIMO PASSO</p>
+          <h2>A melhor ordem aparece aqui.</h2>
+          <p>Preencha seus destinos e calcule para ver distância, tempo e sequência das entregas.</p>
+          <div class="benefits"><span>✓ Menos quilômetros</span><span>✓ Retorno incluído</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="mobile-action">
+    <div><small id="bottom-stops">3 PARADAS</small><strong id="bottom-summary">Rota nova</strong></div>
+    <button id="mobile-calculate">Calcular rota <span>→</span></button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
